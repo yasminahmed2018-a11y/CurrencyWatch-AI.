@@ -117,7 +117,42 @@ Models were evaluated using:
 - Investigate structural breaks and changes in exchange rate behaviour.
 - Incorporate relevant macroeconomic indicators.
 - Develop an interactive dashboard for monitoring exchange rate trends and forecasts.
+## Six-Month Exchange Rate Forecast (January–June 2027)
 
+Following the initial one-step-ahead forecasting experiment, the project was extended to explore the potential trajectory of the USD/EGP exchange rate over a six-month horizon.
+
+Monthly exchange rate observations were used to develop an ARIMA (1,1,1) model with drift.
+
+### Backtesting Results
+
+The model was evaluated against a Naive Baseline over the last six available monthly observations.
+
+| Model | MAE | RMSE | MAPE |
+|---|---:|---:|---:|
+| ARIMA (1,1,1) | 3.9875 | 4.4110 | 7.3912% |
+| Naive Baseline | 3.8864 | 4.3205 | 7.2004% |
+| **ARIMA with Drift** | **2.5658** | **2.9557** | **4.7432%** |
+
+ARIMA with Drift recorded lower forecasting errors than the two alternative approaches in this six-month backtest.
+
+### Forecast Results
+
+| Month | Forecast (EGP/USD) |
+|---|---:|
+| January 2027 | 54.41 |
+| February 2027 | 54.68 |
+| March 2027 | 54.94 |
+| April 2027 | 55.21 |
+| May 2027 | 55.48 |
+| June 2027 | 55.75 |
+
+The model's central forecast indicates a gradual upward trajectory over the forecast horizon. However, the prediction intervals widen considerably, reflecting substantial uncertainty.
+
+**Important limitation:** The backtest covers only one six-month testing window. These forecasts are statistical projections based on historical exchange rate patterns, not definitive predictions or economic scenarios. Additional rolling backtests and macroeconomic variables are needed to assess forecasting reliability.
+
+### Forecast Visualization
+
+![USD/EGP Six-Month Forecast](images/USD_EGP_Six_Month_Forecast.png)
 ## Disclaimer
 
 This project is for educational and analytical purposes only. Forecasts are not financial advice and should not be used as the sole basis for financial or investment decisions.
